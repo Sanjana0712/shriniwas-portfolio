@@ -142,6 +142,16 @@ p { margin: 0; }
 .films.feature .film:first-child .cap h3 { font-size: clamp(17px, 1.5vw, 20px); }
 .cap p { color: var(--dim); max-width: 62ch; }
 
+/* ---------- graphic design ---------- */
+.posters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(20px, 3vw, 36px); }
+@media (max-width: 900px) { .posters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .posters { grid-template-columns: minmax(0, 1fr); } }
+.poster { display: grid; gap: 18px; align-content: start; min-width: 0; }
+.poster-frame { display: block; aspect-ratio: 900 / 1273; max-width: 100%; overflow: hidden; background: var(--ground); border: 1px solid var(--line); cursor: zoom-in; }
+.poster-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.poster-frame:hover img, .poster-frame:focus-visible img { transform: scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .poster-frame img { transition: none; } }
+
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); }
 @media (max-width: 900px) { .about { grid-template-columns: minmax(0, 1fr); } }
@@ -211,6 +221,7 @@ p { margin: 0; }
       <a href="#direction">Direction</a>
       <a href="#cinematography">Cinematography</a>
       <a href="#extra-work">Extra Work</a>
+      <a href="#graphic-design">Graphic Design</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -458,7 +469,28 @@ p { margin: 0; }
     </div>
   </section>
 
-  <section class="band alt" id="about" aria-labelledby="about-h">
+  <section class="band alt" id="graphic-design" aria-labelledby="gd-h">
+    <div class="wrap">
+      <div class="slate">
+        <h2 id="gd-h" class="hollow">Graphic Design</h2>
+        <div class="slate-meta">
+          <div><span class="label">Works</span><strong>01</strong></div>
+        </div>
+      </div>
+      <div class="posters">
+        <article class="poster">
+          <a class="poster-frame" href="graphic/ticha-ghar-poster-large.jpg" target="_blank" rel="noopener" aria-label="Open the Ticha Ghar poster full size">
+            <img src="graphic/ticha-ghar-poster.jpg" width="900" height="1273" loading="lazy" decoding="async" alt="Poster for Ticha Ghar: a young man sits on a kitchen counter while his grandmother cooks at the stove, with the title in Marathi above them.">
+          </a>
+          <div class="cap">
+            <div class="cap-row"><h3>Ticha Ghar</h3><span class="label"><b>Film poster</b> · 2026</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-h">
     <div class="wrap about">
       <div class="about-text">
         <span class="label"><b>About</b></span>
